@@ -1,0 +1,136 @@
+/*Nenhuma das coisas que eu colocar no componente pode ficar maior do que o componente.*/
+
+:host {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    margin-top: 20px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/*quando n precisa ajustar a posição o .container serve pra outras coisas*/
+/*altura e largura nessa ordem pro padding*/
+/*não esqueca do width 90%*/
+/*perceba que n tem display flex, n pode se n quebra, por enquanto*/
+.container {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0px 8px 16px #ccc;
+    padding: 20px 30px;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #4b4949;
+}
+
+.add-item-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/*flex faz os item ocuparem determinado espaço, 1 faz ocupar metade*/
+input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+
+/*pseudoclasse vai aplicar algo quando ele estiver ativo, no caso a check-box*/
+/*outiline e a linha ao entorno do input*/
+input:focus {
+    outline: none;
+}
+
+/*transition é a transição*/
+button[type="submit"] {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #007bff;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button[type="button"] {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #d53d1f;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+/*border-collapse vai fundir as bordas vizinhas de uma <table> em uma única linha contínua, eliminando as duplas bordas e os espaços entre células.*/
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+/*não tá peguando então coloque no th*/
+thead {
+    background: #007bff;
+    color: #fff;
+}
+
+th {
+    background-color: #007bff;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd
+}
+
+/*selecionar e estilizar elementos com base na posição deles dentro de um elemento pai*/
+/*(even) Pinta os itens pares de cinza claro */
+/*(odd) Pinta os itens ímpares de branco */
+/*(3) Destaca apenas o 3º item da lista */
+/*(3n) Seleciona a cada 3 elementos (3º, 6º, 9º...) */
+tr:nth-child(odd) {
+    background-color: #f9f9f9;
+}
+
+tr:nth-child(even) {
+    background-color: #e6f0ff;
+}
+
+/*o transform: scale(1.2) aumenta visualmente o tamanho de um elemento em 20%*/
+input[type="checkbox"] {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+/*risca o texto*/
+.item-riscado {
+    text-decoration: line-through;
+}
+
+.arrumando {
+    display: none;
+}

@@ -1,0 +1,47 @@
+<div class="container">
+    <h1>Lista De Compras</h1>
+
+    <!--name é obrigatório para usar ngModel-->
+    <!--!!!!!!!!!!!!!!!!!!!!!!coloque o #frm="ngForm se quiser mas n é obrigatório"-->
+    <form class="add-item-form" (ngSubmit)="adicionarALista()">
+  "text" id="item" placeholder="Digite o nome do item" [(ngModel)]="item" name="item">
+        <button type="s      <input type=ubmit">Adicionar</button>
+        <button type="button" (click)="limparLista()">deletar</button>
+    </form>
+
+    <!--a table cria listas de tabelas-->
+    <table>
+        <!--o thead guarda titulo-->
+        <thead>
+            <!--tr é a linha do cabeçario-->
+            <tr>
+                <th>#</th>
+                <th>Item</th>
+                <th></th>
+            </tr>
+        </thead>
+        <!--guarda os itens da lista em sí-->
+        <tbody>
+            <!--hoje em dia é obrigatório o track, rastreamento-->
+            <!--se if tiver item e item n estiver aqui no inicio for ŕ apagado-->
+            @if(lista.length > 0){
+            @for(item of lista; track item.id){
+            <tr>
+                <td> {{ item.id }} </td>
+                <!--o span é um item que n adicina nada, serve para quando queremos adicionar class-->
+                <!--ngclass é para adicionar ou remover css, só se oque estiver após os 2 pontos for verdadeiro-->
+                <td>
+                    <span [ngClass]="{ 'item-riscado' : item.comprado === true}">
+                        {{ item.nome }}
+                    </span>
+                </td>
+                <!--Se comprado for verdadeiro ele estara marcado por conta do [checked]-->
+                <!--vamos passar como contexto o item.id, mas por convenção passe só item que já da certo-->
+                <td><input type="checkbox" [checked]="item.comprado" (click)="riscarItem(item)"></td>
+            </tr>
+            }
+            <!--@empty {} serve para acontecer algo quando a lista for tiver vazia-->
+            }
+        </tbody>
+    </table>
+</div>

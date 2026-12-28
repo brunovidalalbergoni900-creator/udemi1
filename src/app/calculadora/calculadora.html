@@ -1,0 +1,38 @@
+<div class="container">
+    <!--o container exterior é de posição-->
+    <div class="form-box">
+        <!--o form é uma div onde guardamos input e button-->
+        <!--o frm é uma variavel que usaremos para chamar o  ngForm, declare no form serve para o angular identificalo como controlado pelo angular-->
+        <!--o ngSubmit vai ser o nosso (click) e pode ser ativado tanto no botão quanto no enter do teclado-->
+        <form #frm="ngForm" (ngSubmit)="calcularResultado()">
+            <h2 class="titulo">Calculadora</h2>
+
+
+            <!--o for liga nosso label a nosso id-->
+            <!--não foi dito ainda oque o name faz-->
+            <label for="numero-1">numero 1</label>
+            <input type="number" name="numero-1" id="numero-1" [(ngModel)]="numero1">
+
+            <!--atualiza ao mesmo tempo html e ts, sim é obrigatório para campos onde é necessario preencer-->
+            <label for="numero-2">numero 2</label>
+            <input type="number" name="numero-1" id="numero-1" [(ngModel)]="numero2">
+
+            <!--o submit envia o formalario inteiro-->
+            <!--o botão de click vai ficar no form lá em cima-->
+            <!--em um formulario vc nunca tem o (click) é sempre o onSubmit-->
+            <button type="submit">Somar</button>
+        </form>
+
+        <!--atenção escreva assim os CSS n com aquela linguagem de antes-->
+        <!--atenção lembre que id esta acima da class na cascata-->
+        <div class="result-display">
+            <!--lembrando que a interpolação é uma forma de trazer a variavel para cá, a difirença para o property binding é que o propert binding trás com tipo, interpolação com texto-->
+            <!--quando referenciamos as variaveis com a interpolação n precisa de this.-->
+            <!--a solução do professor foi deixar resultado > 0, ou resultado pois vai de automatico-->
+            <!--se quiser else é @else-->
+            @if(textoLigado){<!--não precissa por === true, o resultado é automatico-->
+            <p>resultado: <span id="results"> {{ resultado }} </span></p>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+/*body estiliza a página inteira (fora do componente), enquanto :host estiliza apenas a caixa externa do próprio componente Angular (<app-calculadora>).*/
+/*ele tira a margin mesmo n precisando*/
+/*somente pondo aling e just no body n alinha*/
+/*tenha width 100% e height 100% se n n alinha*/
+/*box-shadow é uma sombra que tem degrade*/
+/*quando for por apenas cor coloque como backgound color*/
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    margin-top: 30px;
+}
+
+.form-box {
+    background: #ffffff;
+    border-top: 0px none;
+    border-radius: 8px;
+    box-shadow: 0px 4px 6px #000000;
+    padding: 20px;
+    width: 350px;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #333333;
+}
+
+label {
+    display: block;
+    margin: 10px 0px 5px;
+}
+
+/*o [] serve para customizar apenas os atribultos*/
+input[type="number"] {
+    width: 70%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+button {
+    width: 75%;
+    padding: 10px;
+    background-color: #2b0e9e;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+/*o : é para acessar as pseude-classes(algo que adiciona algo a class)*/
+/*sempre de essa aparencia de acender*/
+button:hover {
+    background-color: #0056b6;
+}
+
+.result-display {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #333;
+}
+
+/*font-weight é um negrito*/
+#results {
+    font-weight: bold;
+}
